@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import CtaBand from "@/components/CtaBand";
+import PageHero from "@/components/PageHero";
+import {
+  BellIcon,
+  BrainIcon,
+  CameraIcon,
+  ChartIcon,
+  LeafIcon,
+  PhotoIcon,
+  StethoscopeIcon,
+  StoreIcon,
+} from "@/components/Icons";
+
+export const metadata: Metadata = { title: "Features" };
+
+const features = [
+  {
+    icon: CameraIcon,
+    title: "Behaviour tracking",
+    text: "Watches how the birds move and act, and flags what is unusual for this flock: huddling, reduced movement, changes in feeding.",
+  },
+  {
+    icon: ChartIcon,
+    title: "Bird classification",
+    text: "Analyses camera images of the birds (posture, feather condition, movement) and classifies them as normal or unusual.",
+  },
+  {
+    icon: PhotoIcon,
+    title: "Droppings photos",
+    text: "Photos of droppings are taken, or sent in by the farmer, and checked for signs of illness.",
+  },
+  {
+    icon: BrainIcon,
+    title: "Disease suggestions",
+    text: "Suggests possible conditions from what the system sees. Always worded as “possible, confirm with a vet”, never a final diagnosis.",
+  },
+  {
+    icon: BellIcon,
+    title: "Insights for the farmer",
+    text: "Tells you what to do next, so an alert is never just an alarm. Delivered in the app and by SMS or WhatsApp.",
+  },
+  {
+    icon: StethoscopeIcon,
+    title: "Vets",
+    text: "Vets join the platform so farmers can reach them easily, and confirm or correct the system's suggestions.",
+  },
+  {
+    icon: StoreIcon,
+    title: "Agrovets",
+    text: "Local agrovets register and list the drugs they provide, so help is close by when you need it.",
+  },
+  {
+    icon: LeafIcon,
+    title: "Learning over time",
+    text: "Cases confirmed by farmers and vets help the system improve with every flock it watches.",
+  },
+];
+
+const principles = [
+  { title: "Always on, in parallel", text: "Behaviour monitoring and image-based detection run at the same time, all the time. Image analysis never waits for a change in behaviour." },
+  { title: "Cloud processing", text: "No complex equipment to maintain on the farm. Processing happens in the cloud for reliability." },
+  { title: "Mobile first", text: "A dedicated app for live video, camera controls and settings, plus SMS and WhatsApp for extra reach." },
+  { title: "No technical knowledge needed", text: "Built for busy farmers. Zero-grazing farms first: poultry housed under one roof." },
+];
+
+export default function FeaturesPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Features"
+        title="Everything you need to keep your flock healthy."
+        text="FlockIQ combines round-the-clock monitoring, AI image analysis and a network of vets and agrovets into one simple app."
+      />
+
+      <section className="container-page py-16">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map(({ icon: Icon, title, text }) => (
+            <article key={title} className="card">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-deep-forest text-mint">
+                <Icon />
+              </span>
+              <h2 className="mt-4 text-lg font-semibold text-deep-forest">{title}</h2>
+              <p className="mt-2 text-sm text-muted">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="container-page">
+          <p className="eyebrow">Design principles</p>
+          <h2 className="mt-3 text-3xl font-bold text-deep-forest">How we built it</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {principles.map((p) => (
+              <div key={p.title} className="flex gap-4 rounded-2xl bg-off-white p-6">
+                <span className="mt-1 h-3 w-3 shrink-0 rounded-full bg-brand" aria-hidden />
+                <div>
+                  <h3 className="font-semibold text-deep-forest">{p.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{p.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}
