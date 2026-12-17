@@ -52,4 +52,13 @@ body {
   .input {
     @apply w-full rounded-xl border border-deep-forest/15 bg-white px-4 py-3 text-sm text-ink outline-none placeholder:text-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/20;
   }
+  .form-field {
+    @apply w-full rounded-xl border border-deep-forest/15 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .btn-solid {
+    @apply inline-flex items-center justify-center rounded-full bg-deep-forest px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-forest disabled:cursor-wait disabled:opacity-70;
+  }
+  .feature-card {
+    @apply rounded-2xl border border-deep-forest/10 bg-white shadow-sm;
+  }
 }

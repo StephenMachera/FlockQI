@@ -40,6 +40,19 @@ frontend/
 docs/brand-sheet.jpeg
 ```
 
+## Deploy on Vercel (multi-service)
+
+This repo is one Vercel project with two services, configured in root `vercel.json`:
+
+| Service | Folder | Public path |
+|---|---|---|
+| `frontend` | `frontend/` | `/` (Next.js site + admin) |
+| `backend` | `backend/` | `/api/*` (FastAPI) |
+
+Marketplace/contact forms call same-origin `/api/...`; Vercel rewrites those to the FastAPI service. Leave `NEXT_PUBLIC_API_URL` empty on Vercel. Locally, set it to `http://localhost:8000`.
+
+No service binding is used: the browser talks to `/api` publicly; Next.js does not call FastAPI from server code today.
+
 ## Running locally
 
 ### 1. Backend (port 8000)
@@ -64,6 +77,15 @@ npm run dev
 ```
 
 Open http://localhost:3000. If you run the frontend on another port, add it to `CORS_ORIGINS` for the backend (see `backend/.env.example`).
+
+## Admin dashboard
+
+Uses the **same Supabase project** as Valire, but a separate table: `flockiq_profiles` (see `supabase/flockiq_schema.sql`). Valire’s `profiles` / companies are not modified.
+
+1. Put Supabase + Resend + `INITIAL_SUPER_ADMIN_EMAIL` in `frontend/.env.local` (copy from `.env.example`).
+2. Run the SQL in `supabase/flockiq_schema.sql` once in the Supabase SQL editor (already applied if you used the shared project).
+3. Open http://localhost:3000/admin/login, sign in with the bootstrap email, then claim super admin at `/admin/setup`.
+4. Super admins can add other **admins** / **super admins** and send password resets from `/admin/settings`.
 
 ## API
 

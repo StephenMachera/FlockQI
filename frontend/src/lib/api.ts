@@ -1,4 +1,6 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Local: set NEXT_PUBLIC_API_URL=http://localhost:8000 in .env.local
+// Vercel: leave unset so the browser calls same-origin /api/* (rewritten to the backend service)
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export type Vet = {
   id: number;
