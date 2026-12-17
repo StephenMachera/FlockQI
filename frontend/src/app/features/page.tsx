@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
+import MediaFrame from "@/components/MediaFrame";
+import MediaGallery from "@/components/MediaGallery";
 import PageHero from "@/components/PageHero";
+import SplitMedia from "@/components/SplitMedia";
 import {
   BellIcon,
   BrainIcon,
@@ -11,6 +14,7 @@ import {
   StethoscopeIcon,
   StoreIcon,
 } from "@/components/Icons";
+import { media, poultryGallery, systemGallery } from "@/lib/media";
 
 export const metadata: Metadata = { title: "Features" };
 
@@ -82,6 +86,23 @@ export default function FeaturesPage() {
       />
 
       <section className="container-page section-pad">
+        <div className="mb-6 grid gap-3 sm:mb-8 sm:grid-cols-2 sm:gap-4">
+          <MediaFrame
+            src={media.cameraCloseup}
+            alt="Close-up of a monitoring camera in a poultry house"
+            label="House camera"
+            aspect="photo"
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+          <MediaFrame
+            src={media.aiScanVisualization}
+            alt="AI scanning overlay on poultry video"
+            label="AI image scan"
+            aspect="photo"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, text, status }) => (
             <article key={title} className="card">
@@ -99,6 +120,31 @@ export default function FeaturesPage() {
           ))}
         </div>
       </section>
+
+      <MediaGallery
+        tone="mint"
+        eyebrow="Built for real houses"
+        title="Cameras and alerts that fit farm life."
+        text="From wall cameras to phone guidance and vet follow-up — each piece is designed for busy poultry farms."
+        items={systemGallery}
+      />
+
+      <SplitMedia
+        tone="white"
+        eyebrow="Image analysis"
+        title="Birds and behaviour, watched together."
+        text="Behaviour tracking and image-based detection run at the same time. You get earlier signals without standing in the house all day."
+        src={media.cameraPoultryHouse}
+        alt="Poultry house with cameras watching birds"
+        label="Continuous house monitoring"
+      />
+
+      <MediaGallery
+        eyebrow="Species"
+        title="Chickens, ducks, turkeys and guinea fowl."
+        text="Many farms keep more than one poultry type. FlockIQ is framed for poultry houses, not chickens alone."
+        items={poultryGallery}
+      />
 
       <section className="bg-white section-pad">
         <div className="container-page">

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MediaFrame from "@/components/MediaFrame";
+import MediaGallery from "@/components/MediaGallery";
 import PageHero from "@/components/PageHero";
+import { media, poultryGallery } from "@/lib/media";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = { title: "Contact us" };
@@ -15,7 +18,26 @@ export default function ContactPage() {
         title="Let's talk about your flock."
         text="Farmers, vets, agrovets and partners: tell us about yourself and we'll get back to you. We're looking for pilot farms now."
       />
-      <section className="container-page grid gap-8 py-10 sm:gap-10 sm:py-16 lg:grid-cols-[1fr_1.4fr]">
+
+      <section className="container-page grid gap-6 py-8 sm:gap-8 sm:py-12 lg:grid-cols-2">
+        <MediaFrame
+          src={media.farmerCameraMonitor}
+          alt="Farmer with phone and cameras in a poultry house"
+          label="Pilot farms get cameras and early alerts"
+          aspect="photo"
+          priority
+          sizes="(max-width: 1024px) 100vw, 50vw"
+        />
+        <MediaFrame
+          src={media.ducksFlock}
+          alt="Ducks in a poultry yard"
+          label="Chickens, ducks and other poultry welcome"
+          aspect="photo"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+        />
+      </section>
+
+      <section className="container-page grid gap-8 pb-10 sm:gap-10 sm:pb-16 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
           <div className="card">
             <h2 className="font-semibold text-deep-forest">Join the pilot</h2>
@@ -54,9 +76,24 @@ export default function ContactPage() {
               Book a demo
             </Link>
           </div>
+          <MediaFrame
+            src={media.cameraCloseup}
+            alt="Monitoring camera in a poultry house"
+            label="Always-on house cameras"
+            aspect="portrait"
+            className="hidden sm:block"
+            sizes="(max-width: 1024px) 100vw, 30vw"
+          />
         </div>
         <ContactForm />
       </section>
+
+      <MediaGallery
+        tone="mint"
+        eyebrow="Who we help"
+        title="Poultry farms of every common flock type."
+        items={poultryGallery}
+      />
     </>
   );
 }

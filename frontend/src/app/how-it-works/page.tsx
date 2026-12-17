@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
+import MediaFrame from "@/components/MediaFrame";
+import MediaGallery from "@/components/MediaGallery";
 import PageHero from "@/components/PageHero";
-import { media } from "@/lib/media";
+import SplitMedia from "@/components/SplitMedia";
+import { media, poultryGallery, systemGallery } from "@/lib/media";
 
 export const metadata: Metadata = { title: "How it works" };
 
@@ -73,19 +75,17 @@ export default function HowItWorksPage() {
         text="Cameras and droppings photos feed the cloud. When something looks wrong, FlockIQ tells you what it might be, what to do, and who can help."
       />
 
-      <section className="container-page py-16">
-        <div className="mb-10 overflow-hidden rounded-[2rem] bg-mint-soft/40">
-          <Image
-            src={media.heroPoultryHouse}
-            alt="Poultry house monitored for flock health"
-            width={1600}
-            height={900}
-            className="h-auto w-full"
-            priority
-            sizes="100vw"
-          />
-        </div>
-        <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="container-page section-pad">
+        <MediaFrame
+          src={media.cameraPoultryHouse}
+          alt="Poultry house monitored with wall cameras"
+          label="Cameras watch the house day and night"
+          aspect="video"
+          priority
+          sizes="100vw"
+          className="mb-6 sm:mb-10"
+        />
+        <ol className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((s) => (
             <li key={s.n} className="card">
               <span className="text-3xl font-bold text-brand">{s.n}</span>
@@ -96,17 +96,40 @@ export default function HowItWorksPage() {
         </ol>
       </section>
 
-      <section className="container-page pb-8">
-        <div className="card">
-          <h2 className="text-xl font-semibold text-deep-forest">What a farmer needs</h2>
-          <ul className="mt-4 grid gap-3 text-sm text-muted sm:grid-cols-2">
-            <li>Cameras in the poultry house (about ≤ KES 30,000 estimated per farm)</li>
-            <li>A phone for the app, SMS and WhatsApp alerts</li>
-            <li>Optional: send droppings photos from your phone</li>
-            <li>No complex on-farm computers — processing runs in the cloud</li>
-          </ul>
-        </div>
-      </section>
+      <SplitMedia
+        tone="white"
+        eyebrow="Install once"
+        title="What a farmer needs"
+        text="Cameras in the poultry house (about ≤ KES 30,000 estimated per farm), a phone for the app and alerts, and optional droppings photos. No complex on-farm computers — processing runs in the cloud."
+        src={media.cameraCloseup}
+        alt="Close-up of a poultry house monitoring camera"
+        label="Simple camera install"
+      />
+
+      <MediaGallery
+        tone="mint"
+        eyebrow="See the stack"
+        title="Camera → AI scan → phone → vet."
+        items={systemGallery}
+      />
+
+      <SplitMedia
+        reverse
+        eyebrow="AI view"
+        title="Scanning behaviour and images together."
+        text="Unusual movement, posture and appearance are flagged early, then routed to a clear next step on your phone."
+        src={media.aiScanVisualization}
+        alt="AI scanning visualization over poultry"
+        label="AI scan visualization"
+      />
+
+      <MediaGallery
+        tone="white"
+        eyebrow="Poultry"
+        title="Works across common flock types."
+        text="Chickens first in many houses — also ducks, turkeys and guinea fowl where farms keep mixed poultry."
+        items={poultryGallery}
+      />
 
       <section className="bg-white py-16">
         <div className="container-page">
@@ -151,7 +174,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="container-page py-16">
+      <section className="container-page section-pad">
         <div className="card border-l-4 border-l-brand">
           <h2 className="text-lg font-semibold text-deep-forest">A note on disease suggestions</h2>
           <p className="mt-2 text-sm text-muted">
@@ -161,13 +184,23 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <SplitMedia
+        tone="mint"
+        eyebrow="After the alert"
+        title="A vet can confirm before you treat."
+        text="When something looks wrong, FlockIQ points you to possible conditions and local support — never a final diagnosis on its own."
+        src={media.vetFarmVisit}
+        alt="Veterinarian assessing poultry on a farm"
+        label="Confirm with a vet"
+      />
+
+      <section className="bg-white section-pad">
         <div className="container-page">
           <p className="eyebrow">FAQ</p>
-          <h2 className="mt-3 text-3xl font-bold text-deep-forest">Common questions</h2>
-          <div className="mt-8 space-y-3">
+          <h2 className="mt-3 text-2xl font-bold text-deep-forest sm:text-3xl">Common questions</h2>
+          <div className="mt-6 space-y-3 sm:mt-8">
             {faq.map((item) => (
-              <details key={item.q} className="rounded-2xl border border-deep-forest/10 bg-off-white px-5 py-4">
+              <details key={item.q} className="rounded-2xl border border-deep-forest/10 bg-off-white px-4 py-3.5 sm:px-5 sm:py-4">
                 <summary className="cursor-pointer font-semibold text-deep-forest">{item.q}</summary>
                 <p className="mt-2 text-sm text-muted">{item.a}</p>
               </details>

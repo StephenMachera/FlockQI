@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
+import MediaFrame from "@/components/MediaFrame";
+import MediaGallery from "@/components/MediaGallery";
+import SplitMedia from "@/components/SplitMedia";
 import {
   BellIcon,
   BrainIcon,
@@ -13,7 +16,7 @@ import {
   StethoscopeIcon,
   StoreIcon,
 } from "@/components/Icons";
-import { media } from "@/lib/media";
+import { media, poultryGallery, systemGallery } from "@/lib/media";
 
 const pillars = [
   { icon: CameraIcon, title: "Monitor", text: "Cameras watch the poultry house day and night, so you don't have to." },
@@ -126,31 +129,53 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white section-pad">
+      <MediaGallery
+        tone="white"
+        eyebrow="The system"
+        title="Cameras, AI scan, alerts and vet support."
+        text="FlockIQ is built around continuous house cameras and on-phone guidance — not guesswork once birds start dying."
+        items={systemGallery}
+      />
+
+      <section className="section-pad">
         <div className="container-page">
           <p className="eyebrow">How it works</p>
           <h2 className="mt-3 text-2xl font-bold text-deep-forest sm:text-3xl">Watch. Alert. Act.</h2>
           <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-3">
             {steps.map((s, i) => (
-              <div key={s.title} className="rounded-2xl bg-off-white p-4 sm:p-6">
+              <div key={s.title} className="rounded-2xl bg-white p-4 sm:p-6">
                 <p className="text-sm font-semibold text-brand">0{i + 1}</p>
                 <h3 className="mt-2 text-lg font-semibold text-deep-forest sm:text-xl">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
               </div>
             ))}
           </div>
-          <div className="mt-6 overflow-hidden rounded-2xl bg-mint-soft/40 sm:mt-8 sm:rounded-[2rem]">
-            <Image
-              src={media.flockCloseup}
-              alt="Healthy chickens in a poultry house"
-              width={1600}
-              height={1200}
-              className="h-auto w-full"
-              sizes="(max-width: 1024px) 100vw, 960px"
+          <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
+            <MediaFrame
+              src={media.cameraPoultryHouse}
+              alt="Cameras watching poultry inside a house"
+              label="Always-on house cameras"
+              aspect="video"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <MediaFrame
+              src={media.aiScanVisualization}
+              alt="AI scanning visualization on poultry video"
+              label="AI behaviour and image scan"
+              aspect="video"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
         </div>
       </section>
+
+      <MediaGallery
+        tone="mint"
+        eyebrow="Poultry types"
+        title="Not only chickens — ducks, turkeys and more."
+        text="Zero-grazing houses often mix species. FlockIQ is built for poultry health monitoring across common flock types."
+        items={poultryGallery}
+      />
 
       <section className="container-page section-pad">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
@@ -174,44 +199,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white section-pad">
-        <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className="eyebrow">The problem</p>
-            <h2 className="mt-3 text-2xl font-bold leading-snug text-deep-forest sm:text-3xl">
-              Sickness is noticed too late, often only at the first death.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              A farmer with 200 or more birds and other work cannot watch every bird all day. Even when a problem is
-              spotted, it&apos;s hard to know what it is, which vet or agrovet to call, or which drug to buy.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              FlockIQ started from a real loss: 105 of 125 chickens died. A cure existed, but the signs were noticed too
-              late.
-            </p>
-          </div>
-          <div className="grid gap-4">
-            <div className="overflow-hidden rounded-2xl bg-mint-soft/40">
-              <Image
-                src={media.unsplashChickens}
-                alt="Chickens outdoors"
-                width={1600}
-                height={1067}
-                className="h-auto w-full"
-                sizes="(max-width: 1024px) 100vw, 480px"
-              />
+      <SplitMedia
+        tone="white"
+        eyebrow="The problem"
+        title="Sickness is noticed too late, often only at the first death."
+        text="A farmer with 200 or more birds and other work cannot watch every bird all day. FlockIQ started from a real loss: 105 of 125 chickens died. A cure existed, but the signs were noticed too late."
+        src={media.flockCloseup}
+        alt="Healthy chickens in a poultry house"
+        label="Early signs are easy to miss by eye alone"
+      >
+        <dl className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {stats.map((s) => (
+            <div key={s.label} className="rounded-2xl bg-off-white p-4 sm:p-5">
+              <dt className="text-xs leading-snug text-muted">{s.label}</dt>
+              <dd className="mt-1 text-xl font-bold text-forest sm:text-2xl">{s.value}</dd>
             </div>
-            <dl className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-              {stats.map((s) => (
-                <div key={s.label} className="rounded-2xl bg-off-white p-4 sm:p-5">
-                  <dt className="text-xs leading-snug text-muted">{s.label}</dt>
-                  <dd className="mt-1 text-xl font-bold text-forest sm:text-2xl">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </section>
+          ))}
+        </dl>
+      </SplitMedia>
+
+      <SplitMedia
+        reverse
+        eyebrow="On the farm"
+        title="Cameras in the house. Guidance on your phone."
+        text="Install cameras once. FlockIQ watches behaviour and images in the cloud, then pushes a clear next step when something looks wrong."
+        src={media.farmerCameraMonitor}
+        alt="Farmer monitoring poultry with phone and house cameras"
+        label="Farmer + camera monitoring"
+      />
 
       <section className="container-page section-pad">
         <p className="eyebrow">Who it is for</p>
