@@ -22,9 +22,9 @@ export default function BookDemoPage() {
       <section className="container-page grid gap-6 py-8 sm:gap-8 sm:py-12 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="space-y-4">
           <MediaFrame
-            src={media.cameraPoultryHouse}
-            alt="Cameras monitoring birds in a poultry house"
-            label="We walk through cameras, alerts and support"
+            src={media.flockTrackingBoxes}
+            alt="Camera feed with tracking boxes on poultry"
+            label="We walk through tracking, alerts and support"
             aspect="photo"
             priority
             sizes="(max-width: 1024px) 100vw, 45vw"

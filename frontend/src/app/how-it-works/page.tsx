@@ -4,7 +4,7 @@ import MediaFrame from "@/components/MediaFrame";
 import MediaGallery from "@/components/MediaGallery";
 import PageHero from "@/components/PageHero";
 import SplitMedia from "@/components/SplitMedia";
-import { media, poultryGallery, systemGallery } from "@/lib/media";
+import { media, poultryGallery, systemGallery, trackingGallery } from "@/lib/media";
 
 export const metadata: Metadata = { title: "How it works" };
 
@@ -77,9 +77,9 @@ export default function HowItWorksPage() {
 
       <section className="container-page section-pad">
         <MediaFrame
-          src={media.cameraPoultryHouse}
-          alt="Poultry house monitored with wall cameras"
-          label="Cameras watch the house day and night"
+          src={media.poultryTrackingHud}
+          alt="Poultry house camera feed with AI tracking boxes on birds"
+          label="Cameras track birds day and night"
           aspect="video"
           priority
           sizes="100vw"
@@ -116,15 +116,23 @@ export default function HowItWorksPage() {
       <SplitMedia
         reverse
         eyebrow="AI view"
-        title="Scanning behaviour and images together."
+        title="Tracking boxes on the live camera feed."
         text="Unusual movement, posture and appearance are flagged early, then routed to a clear next step on your phone."
-        src={media.aiScanVisualization}
-        alt="AI scanning visualization over poultry"
-        label="AI scan visualization"
+        src={media.birdIdTracking}
+        alt="Close camera view with Bird ID tracking boxes"
+        label="Bird ID tracking"
       />
 
       <MediaGallery
         tone="white"
+        eyebrow="Tracking"
+        title="See detections the way the model sees them."
+        text="Neon boxes and labels on each bird — the same style as vehicle tracking cameras, applied to poultry."
+        items={trackingGallery}
+      />
+
+      <MediaGallery
+        tone="mint"
         eyebrow="Poultry"
         title="Works across common flock types."
         text="Chickens first in many houses — also ducks, turkeys and guinea fowl where farms keep mixed poultry."

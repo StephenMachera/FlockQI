@@ -16,7 +16,7 @@ import {
   StethoscopeIcon,
   StoreIcon,
 } from "@/components/Icons";
-import { media, poultryGallery, systemGallery } from "@/lib/media";
+import { media, poultryGallery, systemGallery, trackingGallery } from "@/lib/media";
 
 const pillars = [
   { icon: CameraIcon, title: "Monitor", text: "Cameras watch the poultry house day and night, so you don't have to." },
@@ -152,22 +152,30 @@ export default function Home() {
           </div>
           <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
             <MediaFrame
-              src={media.cameraPoultryHouse}
-              alt="Cameras watching poultry inside a house"
-              label="Always-on house cameras"
+              src={media.poultryTrackingHud}
+              alt="CCTV-style AI tracking boxes around chickens"
+              label="Live bird tracking"
               aspect="video"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
             <MediaFrame
-              src={media.aiScanVisualization}
-              alt="AI scanning visualization on poultry video"
-              label="AI behaviour and image scan"
+              src={media.flockTrackingBoxes}
+              alt="Detection boxes on a mixed poultry flock camera feed"
+              label="Multi-bird detection"
               aspect="video"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
         </div>
       </section>
+
+      <MediaGallery
+        tone="white"
+        eyebrow="Computer vision"
+        title="Tracking every bird in the camera feed."
+        text="Like traffic cameras that box vehicles — FlockIQ draws detections on poultry so unusual movement and posture stand out."
+        items={trackingGallery}
+      />
 
       <MediaGallery
         tone="mint"

@@ -14,7 +14,7 @@ import {
   StethoscopeIcon,
   StoreIcon,
 } from "@/components/Icons";
-import { media, poultryGallery, systemGallery } from "@/lib/media";
+import { media, poultryGallery, systemGallery, trackingGallery } from "@/lib/media";
 
 export const metadata: Metadata = { title: "Features" };
 
@@ -88,17 +88,17 @@ export default function FeaturesPage() {
       <section className="container-page section-pad">
         <div className="mb-6 grid gap-3 sm:mb-8 sm:grid-cols-2 sm:gap-4">
           <MediaFrame
-            src={media.cameraCloseup}
-            alt="Close-up of a monitoring camera in a poultry house"
-            label="House camera"
+            src={media.poultryTrackingHud}
+            alt="CCTV-style tracking boxes around chickens in a house"
+            label="Bird tracking overlay"
             aspect="photo"
             priority
             sizes="(max-width: 768px) 100vw, 50vw"
           />
           <MediaFrame
-            src={media.aiScanVisualization}
-            alt="AI scanning overlay on poultry video"
-            label="AI image scan"
+            src={media.birdIdTracking}
+            alt="Close camera view with Bird ID tracking boxes"
+            label="Bird IDs on camera"
             aspect="photo"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
@@ -134,9 +134,17 @@ export default function FeaturesPage() {
         eyebrow="Image analysis"
         title="Birds and behaviour, watched together."
         text="Behaviour tracking and image-based detection run at the same time. You get earlier signals without standing in the house all day."
-        src={media.cameraPoultryHouse}
-        alt="Poultry house with cameras watching birds"
-        label="Continuous house monitoring"
+        src={media.flockTrackingBoxes}
+        alt="Camera feed with AI bounding boxes on poultry"
+        label="Detection boxes on the live feed"
+      />
+
+      <MediaGallery
+        tone="mint"
+        eyebrow="Tracking view"
+        title="Bounding boxes on every bird the camera sees."
+        text="Same idea as vehicle tracking on a highway camera — boxes and labels on poultry so the system can follow movement and flag change."
+        items={trackingGallery}
       />
 
       <MediaGallery

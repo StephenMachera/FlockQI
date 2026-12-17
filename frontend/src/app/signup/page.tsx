@@ -22,9 +22,9 @@ export default function SignupPage() {
       <section className="container-page grid gap-6 py-8 sm:gap-8 sm:py-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-4">
           <MediaFrame
-            src={media.aiScanVisualization}
-            alt="AI scanning visualization for poultry health"
-            label="AI watches behaviour and images"
+            src={media.poultryTrackingHud}
+            alt="AI tracking boxes around chickens in a camera feed"
+            label="AI tracks each bird in view"
             aspect="photo"
             priority
             sizes="(max-width: 1024px) 100vw, 40vw"

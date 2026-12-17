@@ -4,7 +4,7 @@ import CtaBand from "@/components/CtaBand";
 import MediaGallery from "@/components/MediaGallery";
 import PageHero from "@/components/PageHero";
 import SplitMedia from "@/components/SplitMedia";
-import { media, poultryGallery, systemGallery } from "@/lib/media";
+import { media, poultryGallery, systemGallery, trackingGallery } from "@/lib/media";
 
 export const metadata: Metadata = { title: "About us" };
 
@@ -100,6 +100,14 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <MediaGallery
+        tone="white"
+        eyebrow="Tracking"
+        title="Camera feeds with detection boxes on every bird."
+        text="The product vision is CCTV-style tracking — boxes and labels on poultry, not only still photos of the flock."
+        items={trackingGallery}
+      />
 
       <MediaGallery
         eyebrow="The stack"
