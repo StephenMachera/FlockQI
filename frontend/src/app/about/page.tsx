@@ -36,8 +36,24 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="card">
-          <Image src="/flockiq-logo.png" alt="FlockIQ: Smarter Flocks. Healthier Futures." width={865} height={260} className="h-auto w-full" />
+        <div className="overflow-hidden rounded-[2rem] border border-deep-forest/10 bg-white shadow-sm">
+          <Image
+            src="/images/unsplash-chickens.jpg"
+            alt="Chickens on a farm"
+            width={1600}
+            height={1067}
+            className="h-auto w-full"
+            sizes="(max-width: 1024px) 100vw, 560px"
+          />
+          <div className="p-5">
+            <Image
+              src="/flockiq-logo.png"
+              alt="FlockIQ: Smarter Flocks. Healthier Futures."
+              width={865}
+              height={260}
+              className="h-auto w-full"
+            />
+          </div>
         </div>
       </section>
 

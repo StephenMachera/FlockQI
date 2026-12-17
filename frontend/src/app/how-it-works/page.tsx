@@ -1,8 +1,28 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = { title: "How it works" };
+
+const faq = [
+  {
+    q: "Do I need technical knowledge?",
+    a: "No. FlockIQ is mobile first. You install cameras, use the app, and can send droppings photos from your phone.",
+  },
+  {
+    q: "Which farms first?",
+    a: "Zero-grazing poultry farms — birds housed under one roof — starting in Kenya.",
+  },
+  {
+    q: "Is a disease suggestion a diagnosis?",
+    a: "No. Suggestions are possible conditions only. Always confirm with a vet before treating.",
+  },
+  {
+    q: "How do I get alerts?",
+    a: "In the farmer app as the main screen, plus SMS and WhatsApp for extra reach.",
+  },
+];
 
 const steps = [
   {
@@ -53,6 +73,17 @@ export default function HowItWorksPage() {
       />
 
       <section className="container-page py-16">
+        <div className="mb-10 overflow-hidden rounded-[2rem] bg-mint-soft/40">
+          <Image
+            src="/images/hero-poultry-house.jpg"
+            alt="Poultry house monitored for flock health"
+            width={1600}
+            height={900}
+            className="h-auto w-full"
+            priority
+            sizes="100vw"
+          />
+        </div>
         <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((s) => (
             <li key={s.n} className="card">
@@ -62,6 +93,18 @@ export default function HowItWorksPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="container-page pb-8">
+        <div className="card">
+          <h2 className="text-xl font-semibold text-deep-forest">What a farmer needs</h2>
+          <ul className="mt-4 grid gap-3 text-sm text-muted sm:grid-cols-2">
+            <li>Cameras in the poultry house (about ≤ KES 30,000 estimated per farm)</li>
+            <li>A phone for the app, SMS and WhatsApp alerts</li>
+            <li>Optional: send droppings photos from your phone</li>
+            <li>No complex on-farm computers — processing runs in the cloud</li>
+          </ul>
+        </div>
       </section>
 
       <section className="bg-white py-16">
@@ -114,6 +157,21 @@ export default function HowItWorksPage() {
             FlockIQ suggests <strong>possible</strong> conditions based on what it sees. It is not a final diagnosis. A wrong answer
             about a flock can be costly, so we always ask you to confirm with a vet before treating.
           </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="container-page">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="mt-3 text-3xl font-bold text-deep-forest">Common questions</h2>
+          <div className="mt-8 space-y-3">
+            {faq.map((item) => (
+              <details key={item.q} className="rounded-2xl border border-deep-forest/10 bg-off-white px-5 py-4">
+                <summary className="cursor-pointer font-semibold text-deep-forest">{item.q}</summary>
+                <p className="mt-2 text-sm text-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

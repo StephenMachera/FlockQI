@@ -19,41 +19,49 @@ const features = [
     icon: CameraIcon,
     title: "Behaviour tracking",
     text: "Watches how the birds move and act, and flags what is unusual for this flock: huddling, reduced movement, changes in feeding.",
+    status: "In development",
   },
   {
     icon: ChartIcon,
     title: "Bird classification",
     text: "Analyses camera images of the birds (posture, feather condition, movement) and classifies them as normal or unusual.",
+    status: "In development",
   },
   {
     icon: PhotoIcon,
     title: "Droppings photos",
     text: "Photos of droppings are taken, or sent in by the farmer, and checked for signs of illness.",
+    status: "In development",
   },
   {
     icon: BrainIcon,
     title: "Disease suggestions",
     text: "Suggests possible conditions from what the system sees. Always worded as “possible, confirm with a vet”, never a final diagnosis.",
+    status: "Coming soon",
   },
   {
     icon: BellIcon,
     title: "Insights for the farmer",
     text: "Tells you what to do next, so an alert is never just an alarm. Delivered in the app and by SMS or WhatsApp.",
+    status: "Coming soon",
   },
   {
     icon: StethoscopeIcon,
     title: "Vets",
     text: "Vets join the platform so farmers can reach them easily, and confirm or correct the system's suggestions.",
+    status: "MVP preview",
   },
   {
     icon: StoreIcon,
     title: "Agrovets",
     text: "Local agrovets register and list the drugs they provide, so help is close by when you need it.",
+    status: "MVP preview",
   },
   {
     icon: LeafIcon,
     title: "Learning over time",
     text: "Cases confirmed by farmers and vets help the system improve with every flock it watches.",
+    status: "Coming soon",
   },
 ];
 
@@ -73,13 +81,18 @@ export default function FeaturesPage() {
         text="FlockIQ combines round-the-clock monitoring, AI image analysis and a network of vets and agrovets into one simple app."
       />
 
-      <section className="container-page py-16">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map(({ icon: Icon, title, text }) => (
+      <section className="container-page section-pad">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          {features.map(({ icon: Icon, title, text, status }) => (
             <article key={title} className="card">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-deep-forest text-mint">
-                <Icon />
-              </span>
+              <div className="flex items-start justify-between gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-deep-forest text-mint">
+                  <Icon />
+                </span>
+                <span className="rounded-full bg-mint-soft px-2.5 py-1 text-[11px] font-semibold text-forest">
+                  {status}
+                </span>
+              </div>
               <h2 className="mt-4 text-lg font-semibold text-deep-forest">{title}</h2>
               <p className="mt-2 text-sm text-muted">{text}</p>
             </article>
@@ -87,13 +100,13 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white section-pad">
         <div className="container-page">
           <p className="eyebrow">Design principles</p>
-          <h2 className="mt-3 text-3xl font-bold text-deep-forest">How we built it</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <h2 className="mt-3 text-2xl font-bold text-deep-forest sm:text-3xl">How we built it</h2>
+          <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">
             {principles.map((p) => (
-              <div key={p.title} className="flex gap-4 rounded-2xl bg-off-white p-6">
+              <div key={p.title} className="flex gap-4 rounded-2xl bg-off-white p-4 sm:p-6">
                 <span className="mt-1 h-3 w-3 shrink-0 rounded-full bg-brand" aria-hidden />
                 <div>
                   <h3 className="font-semibold text-deep-forest">{p.title}</h3>

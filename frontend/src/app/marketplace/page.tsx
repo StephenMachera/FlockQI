@@ -14,8 +14,8 @@ export default function MarketplacePage() {
         text="Contact poultry vets to confirm a suggestion, and find local agrovets that stock vaccines, treatments and supplements."
       />
       <Marketplace />
-      <section id="join" className="bg-white py-16">
-        <div className="container-page grid gap-10 lg:grid-cols-2">
+      <section id="join" className="bg-white section-pad">
+        <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-10">
           <div>
             <p className="eyebrow">For vets and agrovets</p>
             <h2 className="mt-3 text-3xl font-bold text-deep-forest">List your practice or shop on FlockIQ</h2>

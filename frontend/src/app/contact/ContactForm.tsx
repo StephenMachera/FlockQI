@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { submitPilotInterestAction } from "@/app/contact/actions";
+import { submitContactAction } from "@/lib/leads";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -15,7 +15,7 @@ export default function ContactForm() {
     setError(null);
     setSuccess(null);
     try {
-      const result = await submitPilotInterestAction(new FormData(form));
+      const result = await submitContactAction(new FormData(form));
       if (!result.ok) {
         setError(result.error);
         setStatus("idle");
@@ -33,7 +33,7 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div className="card" role="status">
-        <h2 className="text-xl font-semibold text-deep-forest">You&apos;re on the pilot list</h2>
+        <h2 className="text-xl font-semibold text-deep-forest">Message sent</h2>
         <p className="mt-2 text-muted">{success || "Thanks for reaching out. We'll get back to you soon."}</p>
         <button className="btn-secondary mt-6" onClick={() => setStatus("idle")}>
           Send another message
@@ -99,7 +99,7 @@ export default function ContactForm() {
         </p>
       )}
       <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
-        {status === "sending" ? "Sending…" : "Join the pilot"}
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
     </form>
   );

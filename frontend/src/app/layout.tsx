@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
@@ -20,6 +20,14 @@ export const metadata: Metadata = {
   },
   description:
     "FlockIQ is an AI-powered poultry health monitoring platform that helps farmers detect early signs of illness, understand flock health and access expert support.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#f2f6f1",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

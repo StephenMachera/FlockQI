@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const backendOrigin = process.env.BACKEND_PROXY_URL || "http://127.0.0.1:8000";
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -12,6 +14,16 @@ const nextConfig: NextConfig = {
         pathname: "/storage/v1/object/public/**",
       },
     ],
+  },
+  // Locally, send /api/* to FastAPI. On Vercel, root vercel.json services rewrites handle this.
+  async rewrites() {
+    if (process.env.VERCEL) return [];
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendOrigin}/api/:path*`,
+      },
+    ];
   },
   turbopack: {
     rules: {

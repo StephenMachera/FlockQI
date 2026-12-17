@@ -124,18 +124,32 @@ export default function Marketplace() {
 
       {!loading && !error && resultCount === 0 && (
         <div className="card mt-6 text-center">
-          <p className="font-semibold text-deep-forest">No {tab} match your search.</p>
-          {hasFilters && (
-            <button
-              className="btn-secondary mt-4"
-              onClick={() => {
-                setQuery("");
-                setCounty("");
-                setAvailableOnly(false);
-              }}
-            >
-              Clear filters
-            </button>
+          {hasFilters ? (
+            <>
+              <p className="font-semibold text-deep-forest">No {tab} match your search.</p>
+              <button
+                className="btn-secondary mt-4"
+                onClick={() => {
+                  setQuery("");
+                  setCounty("");
+                  setAvailableOnly(false);
+                }}
+              >
+                Clear filters
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold text-deep-forest">
+                No {tab === "vets" ? "vets" : "agrovets"} listed yet
+              </p>
+              <p className="mt-2 text-sm text-muted">
+                Real providers will appear here after they apply and are approved. Are you a vet or agrovet?
+              </p>
+              <a href="#join" className="btn-primary mt-4 inline-flex">
+                Apply to join
+              </a>
+            </>
           )}
         </div>
       )}
@@ -235,8 +249,8 @@ export default function Marketplace() {
       )}
 
       <p className="mt-8 text-xs text-muted">
-        MVP preview: listings shown are sample data. Prices are indicative. Online ordering of animal drugs will open once
-        regulatory requirements are confirmed.
+        Listings are for registered providers only. Online ordering of animal drugs will open once regulatory
+        requirements are confirmed.
       </p>
     </section>
   );
