@@ -47,19 +47,18 @@ export async function forwardPilotAction(formData: FormData) {
   return { ok: true as const, message: `Forwarded to ${to}.` };
 }
 
-export async function updatePilotStatusAction(formData: FormData) {
+export async function updatePilotStatusAction(formData: FormData): Promise<void> {
   await requireAdmin();
   const id = String(formData.get("id") || "").trim();
   const status = String(formData.get("status") || "").trim();
   if (!id || !["new", "contacted", "forwarded", "archived"].includes(status)) {
-    return { ok: false as const, error: "Invalid status update." };
+    return;
   }
 
   const admin = createAdminClient();
   const { error } = await admin.from("flockiq_pilot_signups").update({ status }).eq("id", id);
-  if (error) return { ok: false as const, error: error.message };
+  if (error) return;
 
   revalidatePath("/admin/pilots");
   revalidatePath("/admin");
-  return { ok: true as const };
 }
