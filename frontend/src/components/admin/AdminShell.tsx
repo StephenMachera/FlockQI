@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { AdminProfile } from "@/lib/auth/admin";
+import { media } from "@/lib/media";
 
 const LINKS = [
   {
@@ -112,12 +113,11 @@ export function AdminShell({
       <aside className="admin-sidebar">
         <div className="admin-sidebar-brand">
           <Image
-            src="/flockiq-logo.png"
+            src={media.flockiqLogo}
             alt="FlockIQ"
             width={140}
             height={36}
             className="admin-brand-logo"
-            unoptimized
           />
         </div>
 

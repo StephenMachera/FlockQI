@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // Vercel Services + Deployment Protection can break /_next/image fetches of /public files.
+    // Bundled static imports + unoptimized keep images loading on the deployed site.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

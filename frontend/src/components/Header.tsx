@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { media } from "@/lib/media";
 import { NAV } from "@/lib/nav";
 
 export default function Header() {
@@ -25,7 +26,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-deep-forest/10 bg-off-white/95 backdrop-blur supports-[padding:max(0px)]:pt-[env(safe-area-inset-top)]">
       <div className="container-page flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-3">
         <Link href="/" className="flex min-w-0 items-center gap-2" onClick={() => setOpen(false)}>
-          <Image src="/flockiq-icon.png" alt="" width={32} height={32} className="rounded-lg sm:h-9 sm:w-9" priority />
+          <Image src={media.flockiqIcon} alt="" width={32} height={32} className="rounded-lg sm:h-9 sm:w-9" priority />
           <span className="truncate text-lg font-bold tracking-tight text-deep-forest sm:text-xl">
             Flock<span className="text-brand">IQ</span>
           </span>

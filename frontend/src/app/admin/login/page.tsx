@@ -3,6 +3,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 import { createClient } from "@/lib/supabase/server";
+import { media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Staff Sign In",
@@ -34,13 +35,12 @@ export default async function AdminLoginPage() {
         <aside className="staff-login-brand" aria-hidden="false">
           <div className="staff-login-brand-inner">
             <Image
-              src="/flockiq-icon.png"
+              src={media.flockiqIcon}
               alt="FlockIQ"
               width={160}
               height={160}
               className="staff-login-logo"
               priority
-              unoptimized
             />
             <p className="staff-login-wordmark">FLOCKIQ</p>
             <p className="staff-login-staff">Staff login</p>

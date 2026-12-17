@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AdminForgotPasswordForm } from "@/components/admin/AdminForgotPasswordForm";
+import { media } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Reset Password",
@@ -14,13 +15,12 @@ export default function AdminForgotPasswordPage() {
         <aside className="staff-login-brand">
           <div className="staff-login-brand-inner">
             <Image
-              src="/flockiq-icon.png"
+              src={media.flockiqIcon}
               alt="FlockIQ"
               width={160}
               height={160}
               className="staff-login-logo"
               priority
-              unoptimized
             />
             <p className="staff-login-wordmark">FLOCKIQ</p>
             <p className="staff-login-staff">Staff login</p>

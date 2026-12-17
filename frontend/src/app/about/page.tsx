@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
+import { media } from "@/lib/media";
 
 export const metadata: Metadata = { title: "About us" };
 
@@ -38,7 +39,7 @@ export default function AboutPage() {
         </div>
         <div className="overflow-hidden rounded-[2rem] border border-deep-forest/10 bg-white shadow-sm">
           <Image
-            src="/images/unsplash-chickens.jpg"
+            src={media.unsplashChickens}
             alt="Chickens on a farm"
             width={1600}
             height={1067}
@@ -47,7 +48,7 @@ export default function AboutPage() {
           />
           <div className="p-5">
             <Image
-              src="/flockiq-logo.png"
+              src={media.flockiqLogo}
               alt="FlockIQ: Smarter Flocks. Healthier Futures."
               width={865}
               height={260}

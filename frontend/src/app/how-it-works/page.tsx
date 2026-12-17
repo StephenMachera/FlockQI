@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
+import { media } from "@/lib/media";
 
 export const metadata: Metadata = { title: "How it works" };
 
@@ -75,7 +76,7 @@ export default function HowItWorksPage() {
       <section className="container-page py-16">
         <div className="mb-10 overflow-hidden rounded-[2rem] bg-mint-soft/40">
           <Image
-            src="/images/hero-poultry-house.jpg"
+            src={media.heroPoultryHouse}
             alt="Poultry house monitored for flock health"
             width={1600}
             height={900}

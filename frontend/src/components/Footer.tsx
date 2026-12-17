@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { media } from "@/lib/media";
 import { NAV } from "@/lib/nav";
 
 const CONTACT_EMAIL = "peterkelvinkibiru1532@gmail.com";
@@ -10,7 +11,7 @@ export default function Footer() {
       <div className="container-page grid gap-8 py-10 sm:gap-10 sm:py-12 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2">
-            <Image src="/flockiq-icon.png" alt="" width={36} height={36} className="rounded-lg ring-1 ring-white/20" />
+            <Image src={media.flockiqIcon} alt="" width={36} height={36} className="rounded-lg ring-1 ring-white/20" />
             <span className="text-xl font-bold text-white">
               Flock<span className="text-brand">IQ</span>
             </span>

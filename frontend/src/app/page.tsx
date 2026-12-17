@@ -13,6 +13,7 @@ import {
   StethoscopeIcon,
   StoreIcon,
 } from "@/components/Icons";
+import { media } from "@/lib/media";
 
 const pillars = [
   { icon: CameraIcon, title: "Monitor", text: "Cameras watch the poultry house day and night, so you don't have to." },
@@ -48,7 +49,7 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/images/hero-poultry-house.jpg"
+            src={media.heroPoultryHouse}
             alt=""
             fill
             priority
@@ -84,7 +85,7 @@ export default function Home() {
             <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-mint/40 blur-2xl sm:-inset-6 sm:rounded-[2.5rem]" aria-hidden />
             <div className="overflow-hidden rounded-2xl border border-deep-forest/10 bg-white shadow-sm sm:rounded-[2rem]">
               <Image
-                src="/images/farmer-phone-alert.jpg"
+                src={media.farmerPhoneAlert}
                 alt="Farmer checking a flock health alert on a phone"
                 width={1200}
                 height={900}
@@ -140,7 +141,7 @@ export default function Home() {
           </div>
           <div className="mt-6 overflow-hidden rounded-2xl bg-mint-soft/40 sm:mt-8 sm:rounded-[2rem]">
             <Image
-              src="/images/flock-closeup.jpg"
+              src={media.flockCloseup}
               alt="Healthy chickens in a poultry house"
               width={1600}
               height={1200}
@@ -192,7 +193,7 @@ export default function Home() {
           <div className="grid gap-4">
             <div className="overflow-hidden rounded-2xl bg-mint-soft/40">
               <Image
-                src="/images/unsplash-chickens.jpg"
+                src={media.unsplashChickens}
                 alt="Chickens outdoors"
                 width={1600}
                 height={1067}
